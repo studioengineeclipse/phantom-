@@ -1,0 +1,31 @@
+name: Verify Phantom repository
+
+# Lightweight, read-only gate: enforces the scaffold's structure and the
+# secret-firewall invariant before any future work lands. It changes nothing.
+
+on:
+  push:
+    branches:
+      - main
+      - "claude/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository verification
+        run: python3 scripts/verify_repo.py

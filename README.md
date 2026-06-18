@@ -66,7 +66,7 @@ device ID, MAC, hostname) are sensitive and are redacted or hashed by default.
    Set-Location $Control
    ```
 
-2. Run the read-only audit agent:
+2. Run the read-only audit agent ([`agents/phantom_audit_agent.ps1`](agents/phantom_audit_agent.ps1)):
 
    ```powershell
    .\agents\phantom_audit_agent.ps1
@@ -77,8 +77,11 @@ device ID, MAC, hostname) are sensitive and are redacted or hashed by default.
 3. Pair the report with a 5-minute idle reading from Task Manager → Performance and the
    Startup-impact ratings from Task Manager → Startup apps.
 
-4. Move to Phase 2: filter the runbook §4 matrix against the installed-app list to produce
-   `optimization_PLAN.md`.
+4. Move to Phase 2: filter the §4 matrix from the runbook
+   ([`docs/phantom_windows11_optimization_runbook.md`](docs/phantom_windows11_optimization_runbook.md))
+   against the installed-app list to produce `optimization_PLAN.md`. The full governance method —
+   contract, schemas, and deliverable templates — is in
+   [`docs/PHANTOM_CONTROL_RUNTIME.md`](docs/PHANTOM_CONTROL_RUNTIME.md).
 
 Give any AI/MCP/file tool access to the `-Control` folder **only** — never full `C:\`.
 
