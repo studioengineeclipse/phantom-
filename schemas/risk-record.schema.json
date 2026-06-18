@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/studioengineeclipse/phantom-/schemas/risk-record.schema.json",
+  "title": "Phantom Risk Record",
+  "description": "One record per gated action, emitted by the Risk Engine (PHANTOM_CONTROL_RUNTIME.md §6). This is what a human approves. A clean, exact rollback is REQUIRED; if none can be stated, the action must be downgraded to the 'Investigate' tag and not performed. Contains NO secret fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["risk_record_id", "item", "tag", "action", "risk", "reason", "expected_gain", "rollback", "admin_needed"],
+  "properties": {
+    "risk_record_id": {
+      "type": "string",
+      "description": "Stable id an approval binds to (see approval.schema.json).",
+      "pattern": "^RR-[A-Za-z0-9-]+$"
+    },
+    "item": {
+      "type": "string",
+      "description": "App / service / startup entry / scheduled task name."
+    },
+    "tag": {
+      "type": "string",
+      "enum": ["Keep", "Disable", "Remove", "Investigate", "Never Touch"],
+      "description": "Exactly one classification tag (PHANTOM_CONTROL_RUNTIME.md §5)."
+    },
+    "action": {
+      "type": "string",
+      "description": "Plain description, e.g. 'disable startup entry'."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["ALLOW", "GATE", "DENY"],
+      "description": "A risk record exists to gate an action; tier is normally GATE. DENY items are never emitted for approval.",
+      "default": "GATE"
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why this helps; must cite the machine's own data (the specific item/metric)."
+    },
+    "expected_gain": {
+      "type": "string",
+      "description": "boot / idle CPU / idle RAM / disk / temp / battery."
+    },
+    "rollback": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The exact reverse step or command. REQUIRED."
+    },
+    "verify_after": {
+      "type": "string",
+      "description": "Which idle metric to re-check after execution."
+    },
+    "admin_needed": {
+      "type": "boolean",
+      "description": "Admin is requested per-action only, never as a standing grant."
+    }
+  }
+}
