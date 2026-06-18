@@ -93,10 +93,16 @@ Give any AI/MCP/file tool access to the `-Control` folder **only** — never ful
 .
 ├─ README.md
 ├─ LICENSE                                   # Apache-2.0
+├─ SECURITY.md                               # vulnerability reporting + secret-firewall policy
+├─ CHANGELOG.md                              # notable changes (Keep a Changelog + SemVer)
 ├─ docs/
 │  ├─ PHANTOM_CONTROL_RUNTIME.md             # the governance spec (contract, schemas, templates)
 │  ├─ phantom_windows11_optimization_runbook.md  # the source knowledge (the manual runbook)
-│  └─ SAFETY_MODEL.md                         # the canonical ALLOW/GATE/DENY + secret-firewall reference
+│  ├─ SAFETY_MODEL.md                         # the canonical ALLOW/GATE/DENY + secret-firewall reference
+│  ├─ PUBLIC_RUN_GUIDE.md                     # public-safe, read-only Phase 1 run guide
+│  ├─ RELEASE_PROCESS.md                      # versioning, release checklist, rollback/yank
+│  ├─ SUPPLY_CHAIN.md                         # dependency stance + how to verify a release
+│  └─ BRANCH_PROTECTION.md                    # recommended GitHub protection for main
 ├─ prompts/
 │  ├─ PHANTOM_PROMPT_STACK.md                 # runs the agent (5 composed prompts)
 │  ├─ PHANTOM_ENGINEERING_PROMPTS.md          # builds the platform (14 domain prompts, PHANTOM-CORE)
@@ -133,6 +139,24 @@ The optimization work happens **locally** on the user's machine (the `-Control` 
 read-only audit, the local approval gate). An optional cloud control plane does coordination
 and a redacted-evidence archive only — it **never executes changes on a remote machine**. See
 [`platform/future-control-plane.md`](platform/future-control-plane.md).
+
+## Security & trust
+
+Phantom warns users never to run random scripts from the internet — so it holds itself to the
+same standard: read it, verify it, run it read-only and non-admin. The trust docs:
+
+- [`SECURITY.md`](SECURITY.md) — how to report a vulnerability, the secret-firewall policy, and
+  the rule never to paste secrets into issues/PRs.
+- [`docs/PUBLIC_RUN_GUIDE.md`](docs/PUBLIC_RUN_GUIDE.md) — the public-safe way to run the
+  read-only Phase 1 audit: non-admin PowerShell, `-Control`-only scope, what the agent does and
+  does not do.
+- [`docs/SUPPLY_CHAIN.md`](docs/SUPPLY_CHAIN.md) — why Phantom avoids driver boosters / registry
+  cleaners / debloat scripts, its minimal-dependency stance, and how to verify a release.
+- [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md) — versioning, the release checklist,
+  human-approved publishing, and the rollback/yank procedure.
+- [`docs/BRANCH_PROTECTION.md`](docs/BRANCH_PROTECTION.md) — recommended branch protection for
+  `main` (require PRs + the `verify` check + review; block force pushes; least-privilege Actions).
+- [`CHANGELOG.md`](CHANGELOG.md) — notable changes across phases.
 
 ## License
 
