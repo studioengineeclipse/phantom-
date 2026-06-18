@@ -30,6 +30,13 @@ REQUIRED_PATHS = [
     "agents/phantom_audit_agent.ps1",
     "tests/zero-change-proof.md",
     "platform/future-control-plane.md",
+    # Phase 0.2 — release / trust hardening docs.
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs/RELEASE_PROCESS.md",
+    "docs/PUBLIC_RUN_GUIDE.md",
+    "docs/SUPPLY_CHAIN.md",
+    "docs/BRANCH_PROTECTION.md",
 ]
 
 # Major paths the README must reference so the docs stay discoverable.
@@ -41,6 +48,13 @@ README_REQUIRED_LINKS = [
     "prompts/PHANTOM_ENGINEERING_PROMPTS.md",
     "prompts/PHANTOM_TECH_STACK_PROMPTS.md",
     "agents/phantom_audit_agent.ps1",
+    # Phase 0.2 — trust docs must stay linked from the README.
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs/RELEASE_PROCESS.md",
+    "docs/PUBLIC_RUN_GUIDE.md",
+    "docs/SUPPLY_CHAIN.md",
+    "docs/BRANCH_PROTECTION.md",
 ]
 
 # Secret-field name tokens (PHANTOM-CORE secret firewall). These must never appear
