@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/studioengineeclipse/phantom-/schemas/approval.schema.json",
+  "title": "Phantom Approval",
+  "description": "Records human intent for a single gated action. An approval RECORDS intent only; execution is local and behind the gate. There is no remote-execution path. An approval binds atomically to exactly one risk-record id and one approver identity, is timestamped, is non-bulk for GATE actions, and cannot be delegated to a service account (see prompts/PHANTOM_ENGINEERING_PROMPTS.md PHANTOM-API/PHANTOM-AUTH). Contains NO secret fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "risk_record_id", "approver", "timestamp", "decision", "state"],
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "pattern": "^AP-[A-Za-z0-9-]+$"
+    },
+    "risk_record_id": {
+      "type": "string",
+      "description": "The single risk record this approval binds to. One approval = one risk record (no bulk approval of GATE items).",
+      "pattern": "^RR-[A-Za-z0-9-]+$"
+    },
+    "approver": {
+      "type": "object",
+      "description": "Authenticated, attributable, non-repudiable identity. Not a service account.",
+      "additionalProperties": false,
+      "required": ["identity"],
+      "properties": {
+        "identity": { "type": "string", "description": "Authenticated approver identity (e.g. username or subject id)." },
+        "role": { "type": "string", "enum": ["Operator", "Approver"] },
+        "mfa_verified": { "type": "boolean", "description": "MFA is required for the Approver role." }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["approved", "rejected"]
+    },
+    "bulk": {
+      "type": "boolean",
+      "const": false,
+      "description": "GATE approvals are never bulk. Always false."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["proposed", "risk-recorded", "approved", "executed", "verified", "logged", "rolled-back"],
+      "description": "Approval/mission state machine. Each transition is validated and audited."
+    },
+    "admin_grant": {
+      "type": "object",
+      "description": "If the action needs admin, it is granted per-action only — never standing.",
+      "additionalProperties": false,
+      "properties": {
+        "per_action": { "type": "boolean", "const": true },
+        "standing": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}

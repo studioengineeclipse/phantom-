@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/studioengineeclipse/phantom-/schemas/action-log.schema.json",
+  "title": "Phantom Action Log Entry",
+  "description": "One append-only entry per executed action (PHANTOM_CONTROL_RUNTIME.md §7, action_LOG.md template). The action log is append-only and tamper-evident. Each entry pairs the change with its rollback and the before/after idle metrics that prove it. Contains NO secret fields. [SECURITY] events are always logged and never sampled out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timestamp", "action", "risk", "approved_by", "rollback"],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "action": {
+      "type": "string",
+      "description": "What was executed."
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Identity of the approver bound to the originating risk record."
+    },
+    "risk_record_id": {
+      "type": "string",
+      "pattern": "^RR-[A-Za-z0-9-]+$"
+    },
+    "approval_id": {
+      "type": "string",
+      "pattern": "^AP-[A-Za-z0-9-]+$"
+    },
+    "rollback": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The exact reverse step recorded at execution time."
+    },
+    "result_after_restart": {
+      "type": "string",
+      "description": "Observed result once the machine was restarted."
+    },
+    "idle_after_5min": {
+      "type": "object",
+      "description": "Idle reading captured 5 minutes after login (runbook §10.1 targets).",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ram_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "disk_active_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "security_event": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for a [SECURITY] line (always logged, never sampled out)."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

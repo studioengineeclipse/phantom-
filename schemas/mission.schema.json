@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/studioengineeclipse/phantom-/schemas/mission.schema.json",
+  "title": "Phantom Mission Packet",
+  "description": "The per-run kickoff packet an operator fills to start a Phantom mission (see prompts/PHANTOM_PROMPT_STACK.md, PHANTOM_MISSION). Contains NO secret fields. Machine identity is recorded as a salted hash or redacted label, never a raw serial/MAC/device-ID.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mission_id", "date", "device_class", "raw_intent", "output_type"],
+  "properties": {
+    "mission_id": {
+      "type": "string",
+      "description": "PHANTOM-<machine>-<YYYYMMDD>-<n>",
+      "pattern": "^PHANTOM-[A-Za-z0-9]+-[0-9]{8}-[0-9]+$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Mission date (YYYY-MM-DD)."
+    },
+    "machine": {
+      "type": "object",
+      "description": "Non-sensitive descriptors only. Never store raw serial, MAC, or device ID.",
+      "additionalProperties": false,
+      "properties": {
+        "make_model": { "type": "string", "description": "e.g. 'HP Pavilion 15'." },
+        "windows_build": { "type": "string", "description": "e.g. '22631.4169'." },
+        "ram_gb": { "type": "number", "minimum": 0 },
+        "ssd": { "type": "string", "description": "e.g. '512 GB NVMe'." },
+        "identity_hash": {
+          "type": "string",
+          "description": "OPTIONAL salted hash standing in for machine identity. Raw identifiers are forbidden."
+        }
+      }
+    },
+    "device_class": {
+      "type": "string",
+      "enum": ["personal", "managed"],
+      "description": "managed => HP Wolf / policy items stay Investigate."
+    },
+    "raw_intent": {
+      "type": "string",
+      "description": "What 'better' means this run: faster boot? lower idle? cooler? battery? all?"
+    },
+    "output_type": {
+      "type": "string",
+      "enum": ["audit", "plan", "reversible-optimization", "advanced-diagnosis"]
+    },
+    "endpoint": {
+      "type": "string",
+      "description": "Where files are written; must be inside the -Control folder, never full C:\\.",
+      "default": "C:\\Users\\<NAME>\\-Control"
+    },
+    "hard_locks": {
+      "type": "array",
+      "description": "Non-negotiable boundaries asserted for this run (see docs/SAFETY_MODEL.md).",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "inputs_provided": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["system_AUDIT.md", "startup_screenshots", "installed_app_list", "battery_report"]
+      },
+      "uniqueItems": true
+    },
+    "readiness_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Computed by the Prompt Engine."
+    },
+    "route": {
+      "type": "string",
+      "enum": ["park", "prep", "cleanup", "pulse", "execute"]
+    },
+    "backup_route": { "type": "string" }
+  }
+}
